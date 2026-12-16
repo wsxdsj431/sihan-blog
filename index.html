@@ -1,0 +1,212 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>思涵小站 · 在成都，写字、读书、写代码</title>
+  <meta name="description" content="王思涵的个人博客。记录专升本这一年的学习、成都的四季，以及把网页放到互联网上的过程。">
+  <meta name="author" content="王思涵">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- ===== 顶部导航（各页面一致） ===== -->
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">思</span>
+        <span>
+          思涵小站
+          <small>Sihan's Notes</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" data-nav-links>
+        <a href="index.html" class="is-active">首页</a>
+        <a href="blog.html">文章</a>
+        <a href="life.html">生活</a>
+        <a href="about.html">关于</a>
+      </nav>
+
+      <div class="nav-tools">
+        <button class="icon-btn" data-theme-toggle aria-label="切换到深色模式"></button>
+        <button class="icon-btn nav-toggle" data-nav-toggle aria-label="打开菜单" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 首屏 ===== -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <span class="eyebrow">Personal Blog · Chengdu</span>
+        <h1>把日子写成文字，<br>把代码放到<em>线上</em>。</h1>
+        <p class="hero-lead">
+          你好，我是王思涵，四川传媒学院 2026 级计算机科学与技术（专升本）。这里放着我的学习笔记、成都的四季，还有一些正在慢慢成形的手艺。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="blog.html">读读文章 →</a>
+          <a class="btn btn-ghost" href="about.html">关于我</a>
+        </div>
+
+        <div class="hero-meta">
+          <div><strong>05</strong>篇文章</div>
+          <div><strong>2026</strong>级专升本</div>
+          <div><strong>成都</strong>常驻</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 最新文章 ===== -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2><span class="sub">Recent Posts</span>最近写的</h2>
+          <a class="more-link" href="blog.html">全部文章</a>
+        </div>
+
+        <div class="post-grid">
+          <article class="post-card reveal">
+            <a class="post-cover" href="posts/first-deploy.html">
+              <img src="img/cover-deploy.jpg" alt="傍晚书桌上的笔记本电脑">
+              <span class="post-tag">技术</span>
+            </a>
+            <div class="post-body">
+              <span class="post-date">2026.12.08</span>
+              <h3><a href="posts/first-deploy.html">把网页放到互联网上的那一刻</a></h3>
+              <p class="post-excerpt">从 localhost 到一个真实的 IP 地址，中间隔着 SSH、Nginx 和一次 403。记录我第一次真正把网站交给公网的过程。</p>
+              <a class="post-more" href="posts/first-deploy.html">继续阅读 →</a>
+            </div>
+          </article>
+
+          <article class="post-card reveal">
+            <a class="post-cover" href="posts/study-notes.html">
+              <img src="img/cover-study.jpg" alt="图书馆窗边的笔记本与讲义">
+              <span class="post-tag">学习</span>
+            </a>
+            <div class="post-body">
+              <span class="post-date">2026.11.20</span>
+              <h3><a href="posts/study-notes.html">专升本第一学期，我的时间被重新排布</a></h3>
+              <p class="post-excerpt">白天上课、晚上写实验报告，周末留给部署练习。这半年最大的收获不是知识量，而是学会给每一天排优先级。</p>
+              <a class="post-more" href="posts/study-notes.html">继续阅读 →</a>
+            </div>
+          </article>
+
+          <article class="post-card reveal">
+            <a class="post-cover" href="posts/chengdu-autumn.html">
+              <img src="img/cover-autumn.jpg" alt="成都老街道上落满银杏叶">
+              <span class="post-tag">生活</span>
+            </a>
+            <div class="post-body">
+              <span class="post-date">2026.11.02</span>
+              <h3><a href="posts/chengdu-autumn.html">成都的秋天，和一条走了很多遍的路</a></h3>
+              <p class="post-excerpt">从宿舍到教学楼，一千二百步。银杏黄透的那几天，这条路忽然值得慢慢走完。</p>
+              <a class="post-more" href="posts/chengdu-autumn.html">继续阅读 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 生活碎片 ===== -->
+    <section class="section section-soft">
+      <div class="wrap">
+        <div class="section-head">
+          <h2><span class="sub">Daily Fragments</span>生活碎片</h2>
+          <a class="more-link" href="life.html">看得更多</a>
+        </div>
+
+        <div class="life-grid">
+          <div class="life-tile reveal">
+            <img src="img/life-coffee.jpg" alt="窗台上的一杯咖啡">
+            <span>图书馆四楼，靠窗的位置</span>
+          </div>
+          <div class="life-tile reveal">
+            <img src="img/life-cat.jpg" alt="花坛边打盹的橘猫">
+            <span>宿舍楼下那只橘猫</span>
+          </div>
+          <div class="life-tile reveal">
+            <img src="img/life-window.jpg" alt="夜晚窗外的城市灯光">
+            <span>十一点半，窗外的成都</span>
+          </div>
+          <div class="life-tile reveal">
+            <img src="img/life-desk.jpg" alt="书桌上堆着书和一盆绿萝">
+            <span>书桌的第三个月</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 最近在做什么 ===== -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2><span class="sub">Now</span>最近在做什么</h2>
+          <span class="more-link" style="border:0;color:var(--ink-3)">更新于 2026.12</span>
+        </div>
+
+        <div class="post-grid">
+          <div class="about-card reveal">
+            <h3>正在学</h3>
+            <p style="font-size:14.5px;color:var(--ink-2);margin:0">
+              用 Spring Boot 写一个能上传文件的 JavaWeb 小站，把课本上的 MVC 真正跑起来一次。
+            </p>
+          </div>
+          <div class="about-card reveal">
+            <h3>正在练</h3>
+            <p style="font-size:14.5px;color:var(--ink-2);margin:0">
+              每周在自己的云服务器上做一次完整发布：改一点东西，提交、推送、拉取、刷新看到变化。
+            </p>
+          </div>
+          <div class="about-card reveal">
+            <h3>正在读</h3>
+            <p style="font-size:14.5px;color:var(--ink-2);margin:0">
+              《被讨厌的勇气》读到第三章，《代码整洁之道》放在床头很久，还在啃。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 页脚（各页面一致） ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>思涵小站</h3>
+          <p>写字的地方，也是练习技术的地方。<br>愿每一次提交都比上一次好一点。</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>导航</h4>
+            <a href="index.html">首页</a>
+            <a href="blog.html">文章</a>
+            <a href="life.html">生活</a>
+            <a href="about.html">关于</a>
+          </div>
+          <div class="footer-col">
+            <h4>找到我</h4>
+            <a href="mailto:2026316010086@qq.com">邮箱</a>
+            <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a href="about.html">留言</a>
+          </div>
+          <div class="footer-col">
+            <h4>关于本站</h4>
+            <span>原生 HTML / CSS / JS</span>
+            <span>Nginx 部署于腾讯云</span>
+            <span>2026 秋</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 王思涵 · 四川传媒学院 2026316010086</span>
+        <span>本站由作者独立设计与开发</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

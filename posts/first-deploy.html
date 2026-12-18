@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>把网页放到互联网上的那一刻 · 思涵小站</title>
+  <meta name="description" content="从 localhost 到真实公网 IP：SSH 登录、Nginx 配置、403 权限排查与 git pull 部署的完整记录。">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">思</span>
+        <span>思涵小站<small>Sihan's Notes</small></span>
+      </a>
+      <nav class="nav-links" data-nav-links>
+        <a href="../index.html">首页</a>
+        <a href="../blog.html" class="is-active">文章</a>
+        <a href="../life.html">生活</a>
+        <a href="../about.html">关于</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-btn" data-theme-toggle aria-label="切换到深色模式"></button>
+        <button class="icon-btn nav-toggle" data-nav-toggle aria-label="打开菜单" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <div class="wrap article">
+        <header class="article-head">
+          <span class="post-date">2026.12.08 · 技术</span>
+          <h1>把网页放到互联网上的那一刻</h1>
+          <div class="article-tags">
+            <span class="chip accent">Nginx</span>
+            <span class="chip">SSH</span>
+            <span class="chip">部署</span>
+          </div>
+        </header>
+
+        <div class="article-cover">
+          <img src="../img/cover-deploy.jpg" alt="傍晚书桌上的笔记本电脑">
+        </div>
+
+        <div class="article-body">
+          <p>
+            在本地写网页的时候，我一直有种错觉：我已经会做网站了。双击 <code>index.html</code>，浏览器就打开一个还算好看的页面，样式、动画、响应式都没问题。直到我把文件传上服务器，用手机打开那个 IP 地址，看到一片白屏和 <code>403 Forbidden</code>，才知道"会写页面"和"能把页面交给别人看"之间，隔着一段路。
+          </p>
+
+          <h2>第一步：进得去那台机器</h2>
+          <p>
+            买好云服务器后，控制台会给出一个公网 IP。第一次连接时终端会弹出一句关于主机指纹的提示，问是否继续，输入 <code>yes</code> 回车。之后我用 <code>ssh-keygen</code> 生成了一对密钥，把公钥追加到服务器的 <code>authorized_keys</code> 里，从此不用每次输密码。
+          </p>
+          <pre><code>ssh root@你的公网IP
+ssh-keygen -t ed25519 -C "deploy@local"
+ssh-copy-id root@你的公网IP</code></pre>
+          <p>
+            免密登录的意义不只是省一次输入。后面 <code>git pull</code>、<code>scp</code> 这些动作如果每次都要人工输密码，整条流程就没法写成脚本，部署永远只能"手动来一遍"。
+          </p>
+
+          <h2>第二步：让 Nginx 指向我的目录</h2>
+          <p>
+            服务器上装好 Nginx，浏览器访问 IP 会看到官方的欢迎页。这说明 80 端口通了、服务也在跑。接下来把站点根目录改成我自己的目录，这一步改的是 <code>server</code> 块里的 <code>root</code>：
+          </p>
+          <pre><code>server {
+    listen 80;
+    server_name 你的公网IP;
+    root /var/www/myblog;
+    index index.html;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}</code></pre>
+          <p>
+            改完必须先 <code>nginx -t</code> 再 <code>systemctl reload nginx</code>。我第一次改配置时把 <code>root</code> 写到了 <code>server</code> 块外面，<code>nginx -t</code> 直接报了 unknown directive，省了我一次排查。养成这个习惯之后，改配置的胆子大了很多——因为知道有语法检查兜着。
+          </p>
+
+          <h2>第三步：一次 403 教我的事</h2>
+          <p>
+            文件传上去，刷新，403。我第一反应是路径写错了，检查了半天 <code>root</code> 指向，没错。真正的原因是权限：Nginx 的工作进程以 <code>www-data</code> 身份运行，而我把文件用 <code>root</code> 传上去，目录属主是 root，它读不到。
+          </p>
+          <pre><code>chown -R www-data:www-data /var/www/myblog
+chmod -R 755 /var/www/myblog</code></pre>
+          <p>
+            这两行之后页面就出来了。那天我记住了一件事：文件"在服务器上存在"和"能被服务读到"是两件不同的事。而 403 和 404 的区别，正好对应"没权限"和"没文件"这两类原因，以后看到它们我不会再乱猜。
+          </p>
+
+          <h2>第四步：让更新变成一次 pull</h2>
+          <p>
+            最开始我用 <code>scp</code> 上传，改一次传一次，传到第三版就不知道服务器上是哪一版了。后来改成在服务器上 <code>git clone</code> 仓库，Nginx 的 <code>root</code> 直接指向这个仓库目录，更新只要：
+          </p>
+          <pre><code># 本地
+git add .
+git commit -m "首页文案微调"
+git push origin main
+
+# 服务器
+cd /var/www/myblog
+git pull origin main</code></pre>
+          <p>
+            这样每次上线都对应一个确定的提交号。出问题能 <code>git checkout</code> 回退，改了什么有记录可查。部署这件事第一次变得"可重复"了——同一条命令，同样的结果，不依赖我当天记性好不好。
+          </p>
+
+          <h2>写在最后</h2>
+          <p>
+            网站上线那天我在宿舍楼下用手机流量打开了它。加载有点慢，图片还没压缩，但我盯着地址栏看了很久——那串数字是我自己买、自己配、自己传上去的。从那一刻起，"做网站"对我来说不再是一个形容词。
+          </p>
+          <blockquote>
+            <p>本地能看到，是自己的屏幕在配合你；公网能看到，才是真的做出来了。</p>
+          </blockquote>
+        </div>
+
+        <div class="article-foot">
+          <a href="../blog.html">← 返回文章列表</a>
+          <a href="git-commit.html">下一篇：Git 教会我的事 →</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>思涵小站</h3>
+          <p>写字的地方，也是练习技术的地方。<br>愿每一次提交都比上一次好一点。</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>导航</h4>
+            <a href="../index.html">首页</a>
+            <a href="../blog.html">文章</a>
+            <a href="../life.html">生活</a>
+            <a href="../about.html">关于</a>
+          </div>
+          <div class="footer-col">
+            <h4>找到我</h4>
+            <a href="mailto:2026316010086@qq.com">邮箱</a>
+            <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a href="../about.html">留言</a>
+          </div>
+          <div class="footer-col">
+            <h4>关于本站</h4>
+            <span>原生 HTML / CSS / JS</span>
+            <span>Nginx 部署于腾讯云</span>
+            <span>2026 秋</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 王思涵 · 四川传媒学院 2026316010086</span>
+        <span>本站由作者独立设计与开发</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

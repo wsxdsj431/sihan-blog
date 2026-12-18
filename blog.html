@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章 · 思涵小站</title>
+  <meta name="description" content="王思涵的全部文章：技术笔记、学习记录、成都生活与读书笔记。">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">思</span>
+        <span>思涵小站<small>Sihan's Notes</small></span>
+      </a>
+      <nav class="nav-links" data-nav-links>
+        <a href="index.html">首页</a>
+        <a href="blog.html" class="is-active">文章</a>
+        <a href="life.html">生活</a>
+        <a href="about.html">关于</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-btn" data-theme-toggle aria-label="切换到深色模式"></button>
+        <button class="icon-btn nav-toggle" data-nav-toggle aria-label="打开菜单" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <span class="eyebrow" style="margin-bottom:18px">All Posts</span>
+        <h1>写下的，都留在这里</h1>
+        <p>一共 5 篇。技术上的踩坑、学习中的时间安排、成都的四季，都在下面。</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="filter-bar" data-filter-bar>
+          <button class="filter-btn is-on" data-filter="all">全部 5</button>
+          <button class="filter-btn" data-filter="tech">技术</button>
+          <button class="filter-btn" data-filter="study">学习</button>
+          <button class="filter-btn" data-filter="life">生活</button>
+          <button class="filter-btn" data-filter="read">读书</button>
+        </div>
+
+        <div class="post-list" data-post-list>
+
+          <a class="post-row" href="posts/first-deploy.html" data-cat="tech">
+            <div class="thumb"><img src="img/cover-deploy.jpg" alt="傍晚书桌上的笔记本电脑"></div>
+            <div>
+              <span class="meta">2026.12.08 · 技术</span>
+              <h3>把网页放到互联网上的那一刻</h3>
+              <p>从 localhost 到一个真实的 IP 地址，中间隔着 SSH、Nginx 和一次 403。记录我第一次真正把网站交给公网的过程。</p>
+            </div>
+          </a>
+
+          <a class="post-row" href="posts/study-notes.html" data-cat="study">
+            <div class="thumb"><img src="img/cover-study.jpg" alt="图书馆窗边的笔记本与讲义"></div>
+            <div>
+              <span class="meta">2026.11.20 · 学习</span>
+              <h3>专升本第一学期，我的时间被重新排布</h3>
+              <p>白天上课、晚上写实验报告，周末留给部署练习。这半年最大的收获不是知识量，而是学会给每一天排优先级。</p>
+            </div>
+          </a>
+
+          <a class="post-row" href="posts/chengdu-autumn.html" data-cat="life">
+            <div class="thumb"><img src="img/cover-autumn.jpg" alt="成都老街道上落满银杏叶"></div>
+            <div>
+              <span class="meta">2026.11.02 · 生活</span>
+              <h3>成都的秋天，和一条走了很多遍的路</h3>
+              <p>从宿舍到教学楼，一千二百步。银杏黄透的那几天，这条路忽然值得慢慢走完。</p>
+            </div>
+          </a>
+
+          <a class="post-row" href="posts/git-commit.html" data-cat="tech">
+            <div class="thumb"><img src="img/cover-git.jpg" alt="旧地图上用铅笔画出分叉路线"></div>
+            <div>
+              <span class="meta">2026.10.15 · 技术</span>
+              <h3>Git 教会我的事：每一次提交都是一次决定</h3>
+              <p>以前我靠"最终版""最终版2"管理作业，现在我靠提交信息。三区模型讲清楚的不只是工具，而是一种做事方式。</p>
+            </div>
+          </a>
+
+          <a class="post-row" href="posts/reading-notes.html" data-cat="read">
+            <div class="thumb"><img src="img/cover-read.jpg" alt="木桌上的折扇、书与咖啡"></div>
+            <div>
+              <span class="meta">2026.09.28 · 读书</span>
+              <h3>《被讨厌的勇气》：课题分离救了我一个晚上</h3>
+              <p>为一句话纠结到凌晨两点时，我把书翻到"课题分离"那几页。它没有解决问题，但让我把问题放回了该在的地方。</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>思涵小站</h3>
+          <p>写字的地方，也是练习技术的地方。<br>愿每一次提交都比上一次好一点。</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>导航</h4>
+            <a href="index.html">首页</a>
+            <a href="blog.html">文章</a>
+            <a href="life.html">生活</a>
+            <a href="about.html">关于</a>
+          </div>
+          <div class="footer-col">
+            <h4>找到我</h4>
+            <a href="mailto:2026316010086@qq.com">邮箱</a>
+            <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a href="about.html">留言</a>
+          </div>
+          <div class="footer-col">
+            <h4>关于本站</h4>
+            <span>原生 HTML / CSS / JS</span>
+            <span>Nginx 部署于腾讯云</span>
+            <span>2026 秋</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 王思涵 · 四川传媒学院 2026316010086</span>
+        <span>本站由作者独立设计与开发</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

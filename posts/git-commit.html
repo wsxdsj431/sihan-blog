@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git 教会我的事：每一次提交都是一次决定 · 思涵小站</title>
+  <meta name="description" content="从三区模型到分支合并，Git 改变的不只是文件管理方式，还有做事的颗粒度。">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">思</span>
+        <span>思涵小站<small>Sihan's Notes</small></span>
+      </a>
+      <nav class="nav-links" data-nav-links>
+        <a href="../index.html">首页</a>
+        <a href="../blog.html" class="is-active">文章</a>
+        <a href="../life.html">生活</a>
+        <a href="../about.html">关于</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-btn" data-theme-toggle aria-label="切换到深色模式"></button>
+        <button class="icon-btn nav-toggle" data-nav-toggle aria-label="打开菜单" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <div class="wrap article">
+        <header class="article-head">
+          <span class="post-date">2026.10.15 · 技术</span>
+          <h1>Git 教会我的事：<br>每一次提交都是一次决定</h1>
+          <div class="article-tags">
+            <span class="chip accent">Git</span>
+            <span class="chip">版本管理</span>
+            <span class="chip">工程习惯</span>
+          </div>
+        </header>
+
+        <div class="article-cover">
+          <img src="../img/cover-git.jpg" alt="旧地图上用铅笔画出的分叉路线">
+        </div>
+
+        <div class="article-body">
+          <p>
+            我用 Git 之前，管理文件的方式是命名：<code>作业.docx</code>、<code>作业-最终版.docx</code>、<code>作业-最终版2.docx</code>、<code>作业-真最终版.docx</code>。文件夹里堆了二十几个版本，最后交上去的那份，我其实不确定是不是最新的。
+          </p>
+          <p>
+            学 Git 的第一个下午，老师讲三区模型：工作区、暂存区、仓库。当时觉得这是多此一举——为什么改完不能直接保存？后来才明白，中间那一层"暂存区"恰恰是整个设计的核心。
+          </p>
+
+          <h2>暂存区不是障碍，是选择权</h2>
+          <p>
+            暂存区让我可以决定"这一次提交到底包含什么"。比如我同时改了页面结构和样式，其实这是两件事，可以分两次提交：第一次只说结构，第二次只说样式。以后回看历史，每个提交都干干净净地表达一个意图。
+          </p>
+          <pre><code>git add index.html
+git commit -m "首页：新增文章列表区块"
+
+git add css/style.css
+git commit -m "样式：调整卡片圆角与阴影"</code></pre>
+          <p>
+            命令本身很简单，难的是判断"什么算一件事"。这个判断力其实是写代码之外的能力：把一次大改动拆成若干可解释的小改动，每一步都能独立成立、独立回退。
+          </p>
+
+          <h2>分支是平行世界，不是复制粘贴</h2>
+          <p>
+            一开始我以为建分支就是把整个文件夹复制一份。实际上分支只是一个指向某个提交的指针，创建它几乎不花任何代价。所以在分支上大胆试错是安全的：不行就切回去，主线上什么都没发生。
+          </p>
+          <pre><code>git switch -c feature/about
+# 在分支上改、提交
+git switch main
+git merge feature/about</code></pre>
+          <p>
+            第一次看到合并冲突的时候，我本能地想删掉一段了事，结果页面样式崩了，反而多花半小时排查。后来才理解：冲突不是错误，是两个意图的正面相遇，<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> 标记只是把分歧摆到桌面上。<strong>解决冲突是一次人工裁决，不能自动化，也不该糊弄。</strong>
+          </p>
+
+          <h2>三种 reset，三种人生</h2>
+          <p>
+            这部分我印象最深，因为它真正解释了"改动到底停在哪一层"：
+          </p>
+          <ul>
+            <li><code>--soft</code>：只移动指针，改动还留在暂存区。适合"提交信息写错了，重写一次"。</li>
+            <li><code>--mixed</code>：指针回退，暂存区清空，改动退回工作区。适合"这次提交范围太大，想重新拆分"。</li>
+            <li><code>--hard</code>：连工作区一起重置，未提交的内容不可恢复。用之前务必确认。</li>
+          </ul>
+          <p>
+            还有一点让我安心：只要改动曾经提交过，即使 <code>--hard</code> 了，也能通过 <code>git reflog</code> 找回来。真正危险的只有从未提交过的工作区内容——这反过来证明了"多提交"的价值：提交是给自己留后路。
+          </p>
+
+          <h2>它改变的是做事方式</h2>
+          <p>
+            现在我做任何项目，第一步都是 <code>git init</code>。不是为了交作业，而是因为有了它，我敢乱改东西了。改坏了就回退，试错成本接近于零。
+          </p>
+          <p>
+            这也让我对"进度"有了新的理解：进度不是"文件夹里有多少个最终版"，而是"历史里有多少个说得清楚的提交"。前者只能证明我忙过，后者能证明我做过什么。
+          </p>
+          <blockquote>
+            <p>提交信息写不清楚的那次提交，等于没发生过——三个月后你自己也看不懂。</p>
+          </blockquote>
+        </div>
+
+        <div class="article-foot">
+          <a href="../blog.html">← 返回文章列表</a>
+          <a href="first-deploy.html">下一篇：把网页放到互联网上 →</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>思涵小站</h3>
+          <p>写字的地方，也是练习技术的地方。<br>愿每一次提交都比上一次好一点。</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>导航</h4>
+            <a href="../index.html">首页</a>
+            <a href="../blog.html">文章</a>
+            <a href="../life.html">生活</a>
+            <a href="../about.html">关于</a>
+          </div>
+          <div class="footer-col">
+            <h4>找到我</h4>
+            <a href="mailto:2026316010086@qq.com">邮箱</a>
+            <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a href="../about.html">留言</a>
+          </div>
+          <div class="footer-col">
+            <h4>关于本站</h4>
+            <span>原生 HTML / CSS / JS</span>
+            <span>Nginx 部署于腾讯云</span>
+            <span>2026 秋</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 王思涵 · 四川传媒学院 2026316010086</span>
+        <span>本站由作者独立设计与开发</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>专升本第一学期，我的时间被重新排布 · 思涵小站</title>
+  <meta name="description" content="白天上课、晚上写实验报告、周末练部署：一个专升本学生的半年时间安排。">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">思</span>
+        <span>思涵小站<small>Sihan's Notes</small></span>
+      </a>
+      <nav class="nav-links" data-nav-links>
+        <a href="../index.html">首页</a>
+        <a href="../blog.html" class="is-active">文章</a>
+        <a href="../life.html">生活</a>
+        <a href="../about.html">关于</a>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-btn" data-theme-toggle aria-label="切换到深色模式"></button>
+        <button class="icon-btn nav-toggle" data-nav-toggle aria-label="打开菜单" aria-expanded="false"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <div class="wrap article">
+        <header class="article-head">
+          <span class="post-date">2026.11.20 · 学习</span>
+          <h1>专升本第一学期，<br>我的时间被重新排布</h1>
+          <div class="article-tags">
+            <span class="chip accent">学习记录</span>
+            <span class="chip">时间管理</span>
+          </div>
+        </header>
+
+        <div class="article-cover">
+          <img src="../img/cover-study.jpg" alt="图书馆窗边的笔记本与讲义">
+        </div>
+
+        <div class="article-body">
+          <p>
+            开学第一周我就发现，专升本的课表和工作时完全不同：上午四节连排、下午还有实验，晚上回到宿舍已经不想动。前两个星期我基本是靠"熬"过来的，第三周开始发烧，才意识到这样不行。
+          </p>
+
+          <h2>把一天切成三块</h2>
+          <p>
+            后来我做了件很土的事：拿一张纸，把一周的时间画成格子，先填不能动的东西——上课、实验、通勤，剩下的空白处才安排自己的事。填完之后才看清，我每天真正能自由支配的时间大约只有三个小时，而这三小时是我全部"额外成长"的预算。
+          </p>
+          <ul>
+            <li><strong>上午（课前 40 分钟）：</strong>预习当天的课，只看目录和小标题，知道要讲什么就够了。</li>
+            <li><strong>下午（课后 1 小时）：</strong>趁热把实验做过一遍，写报告里的"过程与分析"——这部分最费脑子，也最不能拖。</li>
+            <li><strong>晚上（1 小时）：</strong>只做一件与课程无关的事：这学期前半段是练 Git，后半段是练部署。</li>
+          </ul>
+          <p>
+            关键不是把时间填满，而是承认它有限。以前我总觉得"晚上还有一整晚"，结果一整晚都在刷手机；现在我明确知道今晚只有一小时，反而会立刻坐下来。
+          </p>
+
+          <h2>报告比代码更花时间</h2>
+          <p>
+            这门课让我意外的一点是：写实验报告的时间远超做实验本身。命令敲一遍十分钟，把每一步写清楚、配好截图、讲明白"为什么这样做"要一小时。
+          </p>
+          <p>
+            但写完之后我发现，理解程度完全不同。比如 <code>git reset</code> 的三种模式，做实验时我只是照着敲，写报告时被迫解释"改动最终停在哪一层"，才真正弄明白 <code>--soft</code>、<code>--mixed</code>、<code>--hard</code> 的区别。<strong>能被写清楚，才算真的会。</strong>
+          </p>
+
+          <h2>三个具体的改变</h2>
+          <h3>1. 用提交代替"最终版"</h3>
+          <p>
+            以前交作业是"作业-最终版-最终版2-真最终版"。现在每个项目一个仓库，改完就提交，写清楚改了什么。找旧版本不用翻文件夹，<code>git log</code> 里都在。
+          </p>
+          <h3>2. 把截图当验收</h3>
+          <p>
+            页面写完一定开浏览器看，手机尺寸也切一遍。很多问题（文字对比度太低、窄屏卡片挤成两列）只有肉眼能发现，代码本身是"正确"的。
+          </p>
+          <h3>3. 留一个"没做完"的清单</h3>
+          <p>
+            每周日晚上写三行：这周做完了什么、卡在哪里、下周第一件事是什么。它比任何待办软件都管用，因为只有三行，我不会懒得写。
+          </p>
+
+          <h2>还没解决的</h2>
+          <p>
+            一是英语。技术文档看得很慢，遇到报错还是习惯先搜中文。二是作息，说好十一点半睡，实际常常到一点。三是深度：这学期学的每一块都停在"会用"，离"懂原理"还有距离，比如 Nginx 我只知道改 <code>root</code> 和 <code>location</code>，反向代理、负载均衡完全没碰。
+          </p>
+          <p>
+            不过我不打算一次解决所有问题。下学期只加一件事：把英语技术文档的阅读量提上来，哪怕每天只读一页。
+          </p>
+          <blockquote>
+            <p>时间不会变多，能变的只有"这一小时用来干什么"。</p>
+          </blockquote>
+        </div>
+
+        <div class="article-foot">
+          <a href="../blog.html">← 返回文章列表</a>
+          <a href="chengdu-autumn.html">下一篇：成都的秋天 →</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>思涵小站</h3>
+          <p>写字的地方，也是练习技术的地方。<br>愿每一次提交都比上一次好一点。</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>导航</h4>
+            <a href="../index.html">首页</a>
+            <a href="../blog.html">文章</a>
+            <a href="../life.html">生活</a>
+            <a href="../about.html">关于</a>
+          </div>
+          <div class="footer-col">
+            <h4>找到我</h4>
+            <a href="mailto:2026316010086@qq.com">邮箱</a>
+            <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a href="../about.html">留言</a>
+          </div>
+          <div class="footer-col">
+            <h4>关于本站</h4>
+            <span>原生 HTML / CSS / JS</span>
+            <span>Nginx 部署于腾讯云</span>
+            <span>2026 秋</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 王思涵 · 四川传媒学院 2026316010086</span>
+        <span>本站由作者独立设计与开发</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

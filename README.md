@@ -1,4 +1,4 @@
-﻿# 思涵小站 · 个人博客
+# 思涵小站 · 个人博客
 
 一个用原生 HTML / CSS / JavaScript 手写的个人博客，记录学习、生活与代码。无需任何构建工具和第三方依赖，`git clone` 后用浏览器直接打开 `index.html` 即可浏览。
 
@@ -69,7 +69,7 @@ python -m http.server 8080
 # 1. 服务器上克隆仓库（首次）
 sudo mkdir -p /var/www
 cd /var/www
-sudo git clone https://github.com/wsxsdj431/sihan-blog.git myblog
+sudo git clone https://github.com/wsxdsj431/sihan-blog.git myblog
 
 # 2. 修改 Nginx 站点配置
 sudo nano /etc/nginx/sites-available/default
